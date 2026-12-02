@@ -1,0 +1,11 @@
+{
+  "name": "motion-chef-remy",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "動畫主廚 Remy：38 道配方 × 5 種風格 × 107 檔音效（免費、可自由分享與轉傳；套件本身禁止轉售）",
+  "dependencies": {
+    "puppeteer-core": "^23.0.0",
+    "ffmpeg-static": "^5.2.0"
+  }
+}

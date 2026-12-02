@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<!--
+  動畫主廚 Remy・合成底稿
+  用法：AI 依 recipes/RECIPES.md 的規格＋styles/ 選定風格的 token，把內容填進 .stage。
+  直式 1080×1920（預設）；橫式改 data-w/data-h 與 .stage 尺寸。
+  渲染：node tools/render.mjs --in 本檔 --dur 秒數 [--alpha]
+-->
+<style>
+  :root{
+    /* ↓ 由風格層覆寫（styles/*.md 的色票表） */
+    --bg:#FFF3E2; --sur:#FFFDF8; --ink:#4A3B2C; --sub:#A08662; --acc:#F5913D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000}
+  @font-face{font-family:"LINE Seed TW";src:url("../fonts/LINESeedTW_OTF_Bd.woff2") format("woff2");font-weight:700}
+  @font-face{font-family:"LINE Seed TW";src:url("../fonts/LINESeedTW_OTF_Eb.woff2") format("woff2");font-weight:800}
+  .stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);
+    color:var(--ink);font-family:"LINE Seed TW","PingFang TC","Noto Sans TC",sans-serif}
+
+  /* ── 質感層（依風格檔決定是否啟用） ── */
+  .q-grain{position:absolute;inset:-40px;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch' seed='23'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.5'/></svg>");
+    animation:qGrain 1.2s steps(4) infinite}
+  @keyframes qGrain{0%{background-position:0 0}25%{background-position:70px 110px}
+    50%{background-position:150px 40px}75%{background-position:50px 170px}100%{background-position:0 0}}
+  .q-vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(115% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.66) 100%)}
+
+  /* ── 通用動作工具 ── */
+  .u-breathe{animation:uBreathe 3.6s ease-in-out infinite}
+  @keyframes uBreathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.015) translateY(-4px)}}
+  /* 進場緩動速查：彈跳 cubic-bezier(.34,1.56,.64,1)／減速 cubic-bezier(.2,.8,.3,1)／利落 cubic-bezier(.7,0,.2,1) */
+</style>
+</head>
+<body>
+<div class="stage" data-w="1080" data-h="1920" data-dur="5">
+  <!-- 內容由配方產生 -->
+</div>
+</body>
+</html>

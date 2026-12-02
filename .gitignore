@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+# 使用者自己做出來的動畫與影片
+out/*
+!out/.gitkeep
